@@ -17,7 +17,7 @@ import { needsSeminarRefresh } from "../scripts/check-seminar-refresh.mjs";
 const now = new Date(JSON.parse(fs.readFileSync("dist/seminars/status.json", "utf8")).generatedAt);
 const content = loadContent({ now });
 const prefix = (process.env.PATH_PREFIX || "").replace(/\/$/, "");
-const origin = process.env.SITE_URL || "https://metrics-and-models.github.io";
+const origin = process.env.SITE_URL || "https://metrics-and-models.ai";
 const production = process.env.SITE_ENV === "production";
 const html = (url) => load(fs.readFileSync("dist" + url, "utf8"));
 const people = JSON.parse(fs.readFileSync("site/_data/people.json", "utf8"));
@@ -415,12 +415,12 @@ test("all generated internal links, fragments and assets resolve, including the 
   }
 });
 
-test("GitHub-hosted pages keep navigation and redirects on the chosen site", {
-  skip: new URL(origin).hostname !== "metrics-and-models.github.io",
+test("the canonical ai site never links or redirects back to the old github.io site", {
+  skip: new URL(origin).hostname !== "metrics-and-models.ai",
 }, () => {
-  const formerHost = /^(?:www\.)?metrics-and-models\.ai$/i;
-  const formerDomain = /(?:https?:)?\/\/(?:www\.)?metrics-and-models\.ai(?:[/:?#\s"'`]|$)/i;
-  const locationRedirect = /\blocation\s*(?:(?:\.href\s*)?=\s*|\.(?:assign|replace)\s*\(\s*)["'`](?:https?:)?\/\/(?:www\.)?metrics-and-models\.ai(?:[/:?#]|["'`])/i;
+  const formerHost = /^metrics-and-models\.github\.io$/i;
+  const formerDomain = /(?:https?:)?\/\/metrics-and-models\.github\.io(?:[/:?#\s"'`]|$)/i;
+  const locationRedirect = /\blocation\s*(?:(?:\.href\s*)?=\s*|\.(?:assign|replace)\s*\(\s*)["'`](?:https?:)?\/\/metrics-and-models\.github\.io(?:[/:?#]|["'`])/i;
   const scripts = new Map();
   for (const file of [...pages(), ...redirects]) {
     const $ = html("/" + file);
@@ -463,8 +463,7 @@ test("search indexing is allowed only on production, never the preview", () => {
   const $ = html("/index.html");
   assert.equal(
     $(".footer-links a").last().attr("href"),
-    "https://github.com/metrics-and-models/metrics-and-models.github.io/tree/" +
-      (production ? "main" : "dev"),
+    "https://github.com/metrics-and-models/metrics-and-models.github.io/tree/main",
   );
 });
 

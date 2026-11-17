@@ -19,7 +19,7 @@ test("responsive pages have no overflow, broken assets or browser errors", async
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("request", (request) => {
-    if (request.isNavigationRequest() && /^(?:www\.)?metrics-and-models\.ai$/i.test(new URL(request.url()).hostname))
+    if (request.isNavigationRequest() && new URL(request.url()).hostname === "metrics-and-models.github.io")
       errors.push("Navigation to former site: " + request.url());
   });
   page.on("response", (response) => {

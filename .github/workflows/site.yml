@@ -26,7 +26,7 @@ jobs:
       rebuild: ${{ steps.refresh.outputs.rebuild }}
     env:
       PATH_PREFIX: ''
-      SITE_URL: https://metrics-and-models.github.io
+      SITE_URL: https://metrics-and-models.ai
       SITE_ENV: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'production' || 'preview' }}
     steps:
       - uses: actions/checkout@v6

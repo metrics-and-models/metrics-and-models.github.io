@@ -3,14 +3,14 @@
 The canonical repository is
 [`metrics-and-models/metrics-and-models.github.io`](https://github.com/metrics-and-models/metrics-and-models.github.io).
 It contains the rebuilt lab site and the retained seminar content. The `main`
-branch deploys the site through GitHub Actions to
-https://metrics-and-models.github.io/.
+branch deploys the site through GitHub Actions to https://metrics-and-models.ai/.
 
-Keep the repository's Pages custom-domain field empty and do not add a `CNAME`
-file. The GitHub URL must serve the website directly, without redirecting to
-`metrics-and-models.ai`. There is one canonical source repository and one
-production branch; the former separate `metrics-and-models/dev` repository is
-no longer a publishing target.
+As requested on 17 November 2026, `metrics-and-models.ai` is the canonical
+domain. Set it as this repository's Pages custom domain and enforce HTTPS.
+GitHub Pages redirects `metrics-and-models.github.io` to the matching `.ai`
+URL. This supersedes the earlier requirement to serve both domains separately.
+There is one canonical source repository and one production branch; the former
+`metrics-and-models/dev` repository is no longer a publishing target.
 
 ## Local preview and checks
 
@@ -34,7 +34,7 @@ npm run test:browser
 The browser suite checks five desktop, tablet and mobile widths, every talk detail page,
 archive filtering, navigation, calendars, images and animation behaviour.
 
-Local builds default to `SITE_URL=https://metrics-and-models.github.io` and an
+Local builds default to `SITE_URL=https://metrics-and-models.ai` and an
 empty `PATH_PREFIX`. They remain unindexed unless `SITE_ENV=production` is set:
 preview pages have `noindex` metadata and `robots.txt` disallows crawling.
 GitHub Actions sets `SITE_ENV=production` for the production build.
@@ -168,66 +168,48 @@ Pull requests run checks; deployment is restricted to the canonical repository's
 URLs when making changes.
 
 In the canonical repository's **Settings → Pages**, use **GitHub Actions** as
-the source and keep the custom-domain field empty. The workflow builds the
+the source, set the custom domain to `metrics-and-models.ai`, and enforce HTTPS.
+The workflow builds the
 Eleventy site into `dist/`, runs content and browser checks, uploads the Pages
 artifact and deploys it. Production uses:
 
 ```text
 SITE_ENV=production
-SITE_URL=https://metrics-and-models.github.io
+SITE_URL=https://metrics-and-models.ai
 PATH_PREFIX=
 ```
 
 The retained Jekyll source files are not a separate deployment pipeline. Keep
 `details/internal_lab_sessions.md` excluded from publishing and the homepage
-free of internal schedule links or timing information. Do not add a `CNAME`
-file to the source or generated output.
+free of internal schedule links or timing information. With an Actions
+publishing source, GitHub ignores `CNAME` files; the Pages setting controls
+the custom domain. The build removes stale generated `CNAME` files.
 
-After deployment, check that https://metrics-and-models.github.io/ serves the
-rebuilt homepage directly over HTTPS, with no redirect to `.ai`. Check People,
-seminars, previous talks, talk details and calendar downloads, and confirm the
-internal schedule URL returns 404.
+After deployment, check that https://metrics-and-models.ai/ serves the rebuilt
+site over valid HTTPS, and that the GitHub URL redirects to it. Check homepage
+and deep-link redirects, including query strings and browser fragments. Check
+People, seminars, previous talks, talk details and calendar downloads, and
+confirm the internal schedule URL still returns 404. Calendar UIDs retain
+their historical `@metrics-and-models.github.io` suffix to avoid duplicate
+events, while event links and site metadata use `.ai`.
 
 ## The `.ai` domain
 
-The owner requires both https://metrics-and-models.github.io/ and
-https://metrics-and-models.ai/ to serve the website. The GitHub URL must never
-redirect to `.ai`. Keep the canonical repository's Pages custom-domain field
-empty and do not add a `CNAME` file: attaching `.ai` there would redirect the
-GitHub Pages URL to the custom domain. See [GitHub's custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages).
+The domain is served directly by GitHub Pages from the canonical repository.
+Keep the existing GoDaddy apex A records pointed to `185.199.108.153`,
+`185.199.109.153`, `185.199.110.153`, and `185.199.111.153`. The `www` CNAME
+points to `metrics-and-models.github.io`; GitHub redirects `www` to the apex.
+Leave nameservers, email records, and unrelated DNS settings unchanged.
 
-The repository includes a prepared Vercel reverse proxy in `vercel.json`.
-It forwards requests to the published GitHub Pages site while keeping the
-visitor's `.ai` address. Content and hourly archive rebuilds therefore follow
-the same GitHub deployment without copying the website or triggering another
-build. Vercel rewrite caching is explicitly disabled; GitHub's own caching
-and browser caches still apply. Directory paths receive a same-host trailing
-slash, so `/people` becomes `/people/` before reaching GitHub; `.html`, calendar
-and asset URLs keep their extensions. See [Vercel rewrites](https://vercel.com/docs/routing/rewrites)
-and [configuration options](https://vercel.com/docs/project-configuration/vercel-json).
+The `.ai` custom-domain binding belongs on
+`metrics-and-models/metrics-and-models.github.io`, not `metrics-and-models/dev`.
+The former dev repository's deployment workflow is disabled after cutover;
+its source and history are retained. Future website changes need only be
+pushed to the canonical repository.
 
-The proxy skips dependency installation and builds. Only `hosting/ai-proxy/`
-is deployed locally, containing a fallback 404 page; repository files and the
-internal schedule are not included in its public output. Canonical metadata
-continues to identify the GitHub URL.
-
-This configuration is not live until Vercel is connected and DNS is changed.
-Keep the existing `.ai` deployment and domain binding in `metrics-and-models/dev`
-working throughout the transition:
-
-1. Import the canonical repository into Vercel, with production branch `main`
-   and the repository root as Root Directory. Let `vercel.json` select the
-   Other framework preset, empty install/build commands and proxy output folder.
-2. Deploy and verify the Vercel URL: homepage, `/people` and `/people/`, seminars,
-   talk details, assets with version queries, calendar downloads and 404s. Confirm
-   `/details/internal_lab_sessions.html` and `/details/internal_lab_sessions.md`
-   return 404, and that directory redirects stay on the requested host.
-3. Add `metrics-and-models.ai` and its `www` variant in Vercel. Apply the exact
-   web DNS records Vercel provides, preserving existing nameservers, email records
-   (MX, SPF, DKIM and DMARC), verification TXT records and unrelated DNS records.
-4. Verify `.ai` over HTTPS and confirm the GitHub URL still serves the site
-   directly. Only then remove the former `dev` domain binding and retire that
-   deployment. Record the verified Vercel project and cutover here.
+The unused Vercel proxy configuration has been removed. Do not proxy `.ai`
+back to `github.io`: the GitHub host now redirects to `.ai`, so that would
+create a redirect loop. See [GitHub's custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
 ## Dependencies and security
 
