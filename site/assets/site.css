@@ -886,6 +886,47 @@ input::placeholder {
   border-top: 1px solid var(--line);
   color: var(--muted);
 }
+.footer-affiliations {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+  list-style: none;
+  margin: 0;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.footer-affiliations li {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.affiliation-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92px;
+}
+.affiliation-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 88px;
+  object-fit: contain;
+}
+.affiliation-lcds img {
+  width: 211px;
+}
+.affiliation-engineering img {
+  width: 290px;
+}
+.affiliation-oii img {
+  width: 88px;
+}
+.affiliation-sociology img {
+  width: 92px;
+  max-height: 92px;
+}
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -1097,6 +1138,9 @@ input::placeholder {
 }
 
 @media (max-width: 900px) {
+  .footer-affiliations {
+    gap: 28px;
+  }
   .container {
     width: calc(100% - 64px);
   }
@@ -1269,6 +1313,25 @@ input::placeholder {
   .dialog-speaker span {
     display: block;
     margin: 2px 0 0;
+  }
+  .footer-affiliations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 28px;
+    padding-block: 24px;
+  }
+  .affiliation-logo {
+    height: 80px;
+  }
+  .affiliation-logo img {
+    max-height: 76px;
+  }
+  .affiliation-oii img {
+    width: 76px;
+  }
+  .affiliation-sociology img {
+    width: 80px;
+    max-height: 80px;
   }
   .footer-bottom {
     display: block;

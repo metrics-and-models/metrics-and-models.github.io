@@ -76,6 +76,45 @@ test("responsive pages have no overflow, broken assets or browser errors", async
   expect(errors).toEqual([]);
 });
 
+test("affiliation logos load, stay proportional and fit the responsive footer", async ({ page }, testInfo) => {
+  await page.goto("about/");
+  const footer = page.locator(".site-footer");
+  await footer.scrollIntoViewIfNeeded();
+  await expect(footer.locator(".affiliation-logo")).toHaveCount(4);
+  for (const image of await footer.locator("img").all()) {
+    await expect(image).toBeVisible();
+    await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBeTruthy();
+  }
+  const layout = await footer.evaluate((el) => {
+    const links = [...el.querySelectorAll(".affiliation-logo")];
+    const boxes = links.map((link) => link.getBoundingClientRect());
+    const images = links.map((link) => link.querySelector("img").getBoundingClientRect());
+    const gaps = images.slice(1).map((box, index) => box.left - images[index].right);
+    return {
+      rows: new Set(boxes.map((box) => Math.round(box.top))).size,
+      evenGaps: innerWidth <= 620 || Math.max(...gaps) - Math.min(...gaps) < 1,
+      fits: links.every((link) => {
+        const box = link.getBoundingClientRect();
+        const image = link.querySelector("img");
+        const bounds = image.getBoundingClientRect();
+        return box.left >= 0 && box.right <= innerWidth &&
+          bounds.left >= box.left - 1 && bounds.right <= box.right + 1 &&
+          bounds.top >= box.top - 1 && bounds.bottom <= box.bottom + 1 &&
+          Math.abs(bounds.width / bounds.height - image.naturalWidth / image.naturalHeight) < 0.02;
+      }),
+      noOverflow: document.documentElement.scrollWidth === innerWidth,
+    };
+  });
+  expect(layout).toEqual({
+    rows: page.viewportSize().width <= 620 ? 2 : 1,
+    evenGaps: true,
+    fits: true,
+    noOverflow: true,
+  });
+  await expect(footer.locator(".affiliation-oii img")).toHaveAttribute("src", /\/oii\.svg$/);
+  await footer.screenshot({ path: testInfo.outputPath("affiliations-footer.png") });
+});
+
 test("the old previous-talks address lands on the seminars archive", async ({
   page,
 }) => {

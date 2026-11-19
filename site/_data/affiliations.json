@@ -1,0 +1,34 @@
+[
+  {
+    "id": "lcds",
+    "name": "Leverhulme Centre for Demographic Science",
+    "url": "https://www.demography.ox.ac.uk/",
+    "image": "/assets/affiliations/lcds.png",
+    "width": 744,
+    "height": 310
+  },
+  {
+    "id": "engineering",
+    "name": "Department of Engineering Science",
+    "url": "https://eng.ox.ac.uk/",
+    "image": "/assets/affiliations/engineering.svg",
+    "width": 297,
+    "height": 90
+  },
+  {
+    "id": "oii",
+    "name": "Oxford Internet Institute",
+    "url": "https://www.oii.ox.ac.uk/",
+    "image": "/assets/affiliations/oii.svg",
+    "width": 360,
+    "height": 360
+  },
+  {
+    "id": "sociology",
+    "name": "Department of Sociology",
+    "url": "https://www.sociology.ox.ac.uk/",
+    "image": "/assets/affiliations/sociology.webp",
+    "width": 384,
+    "height": 384
+  }
+]

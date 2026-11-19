@@ -16,7 +16,7 @@ Hi! We are a group of health and social data scientists located at the Universit
 
 **Interested in Presenting?**: If you're interested in presenting something to this seminar series, we have a form [here](https://forms.office.com/e/KsFZYcMz5C)!
 
-**Who**: In alphabetical order, we are [Charlie](http://crahal.com/), [Anda](https://www.bdi.ox.ac.uk/Team/anda-raluca-epure), [Daniel](https://github.com/dhvalden), [Jiani](http://vallerrr.github.io/), [Luc](https://rocher.lc/), [Mark](https://markverhagen.me/), [Ridhi](https://www.sociology.ox.ac.uk/people/ridhi-kashyap), and [Xiaowen](https://web.media.mit.edu/~xdong). Our organisational team are part of the [Demographic Science Unit](https://www.demography.ox.ac.uk/), [Engineering Science](https://eng.ox.ac.uk/), the [Oxford Internet Institute](https://www.oii.ox.ac.uk/), and [Sociology](https://www.sociology.ox.ac.uk/).
+**Who**: In alphabetical order, we are [Charlie](http://crahal.com/), [Anda](https://www.bdi.ox.ac.uk/Team/anda-raluca-epure), [Daniel](https://github.com/dhvalden), [Jiani](http://vallerrr.github.io/), [Luc](https://rocher.lc/), [Mark](https://markverhagen.me/), [Ridhi](https://www.sociology.ox.ac.uk/people/ridhi-kashyap), and [Xiaowen](https://web.media.mit.edu/~xdong). Our organisational team are part of the [Leverhulme Centre for Demographic Science](https://www.demography.ox.ac.uk/), [Engineering Science](https://eng.ox.ac.uk/), the [Oxford Internet Institute](https://www.oii.ox.ac.uk/), and [Sociology](https://www.sociology.ox.ac.uk/).
 
 **Previous Talks**: Details on previous talks can be found <a href="/details/previous_talks.html">here</a>.
 
@@ -78,6 +78,12 @@ Hi! We are a group of health and social data scientists located at the Universit
 <br>
 
 
-<div style="display: flex; justify-content: center;">
-    <img src="assets/logo.png" alt="LCDS" style="width: 650px; height: auto;">
-</div>
+<p align="center">
+  <a href="https://www.demography.ox.ac.uk/"><img src="site/assets/affiliations/lcds.png" alt="Leverhulme Centre for Demographic Science" width="192"></a>
+  &nbsp;&nbsp;
+  <a href="https://eng.ox.ac.uk/"><img src="site/assets/affiliations/engineering.svg" alt="Department of Engineering Science" width="264"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.oii.ox.ac.uk/"><img src="site/assets/affiliations/oii.svg" alt="Oxford Internet Institute" width="80"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.sociology.ox.ac.uk/"><img src="site/assets/affiliations/sociology.webp" alt="Department of Sociology" width="84"></a>
+</p>

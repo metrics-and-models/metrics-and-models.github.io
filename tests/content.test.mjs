@@ -484,7 +484,7 @@ test("styles and scripts are versioned by their content on every page", () => {
   }
 });
 
-test("the logo is the favicon only, with a text wordmark linking home", () => {
+test("the lab logo is the favicon only, with a text wordmark linking home", () => {
   assert.deepEqual(
     fs.readFileSync("dist/assets/legacy-logo.png"),
     fs.readFileSync("assets/metrics_and_models_logo.png"),
@@ -492,11 +492,6 @@ test("the logo is the favicon only, with a text wordmark linking home", () => {
   for (const file of pages()) {
     const $ = html("/" + file);
     const brand = $(".site-header .wordmark");
-    assert.equal(
-      $('.partners, img[src$="/oxford-partners.png"]').length,
-      0,
-      file + ": no departmental logo strip",
-    );
     assert.equal(brand.attr("href"), prefix + "/");
     assert.equal(brand.attr("aria-label"), "Metrics and Models home");
     assert.equal(brand.text().trim(), "Metrics and Models");
@@ -506,6 +501,42 @@ test("the logo is the favicon only, with a text wordmark linking home", () => {
       prefix + "/assets/legacy-logo.png",
     );
   }
+});
+
+test("every footer links the four affiliations using accessible local logos", () => {
+  const expected = [
+    ["Leverhulme Centre for Demographic Science", "https://www.demography.ox.ac.uk/", "lcds.png"],
+    ["Department of Engineering Science", "https://eng.ox.ac.uk/", "engineering.svg"],
+    ["Oxford Internet Institute", "https://www.oii.ox.ac.uk/", "oii.svg"],
+    ["Department of Sociology", "https://www.sociology.ox.ac.uk/", "sociology.webp"],
+  ];
+  for (const file of pages()) {
+    const $ = html("/" + file);
+    const logos = $(".site-footer .footer-affiliations a");
+    assert.equal($(".footer-affiliations").length, 1, file);
+    assert.equal($(".footer-affiliations").attr("aria-label"), "Lab affiliations", file);
+    assert.deepEqual(logos.toArray().map((link) => [
+      $(link).find("img").attr("alt"),
+      $(link).attr("href"),
+      $(link).find("img").attr("src"),
+    ]), expected.map(([name, url, image]) => [name, url, prefix + "/assets/affiliations/" + image]), file);
+    logos.find("img").each((_, image) => {
+      assert.ok(Number($(image).attr("width")) > 0, file);
+      assert.ok(Number($(image).attr("height")) > 0, file);
+      assert.equal($(image).attr("loading"), "lazy", file);
+      const asset = $(image).attr("src").slice(prefix.length);
+      assert.ok(fs.statSync("dist" + asset).size > 0, file + ": " + asset);
+    });
+    assert.equal($('main img[src*="/affiliations/"]').length, 0, file);
+    assert.equal($('img[src$="/assets/logo.png"], img[src$="/oxford-partners.png"]').length, 0, file);
+    assert.doesNotMatch($("body").text(), /demographic\s+science\s+unit/i, file);
+  }
+  const readme = fs.readFileSync("README.md", "utf8");
+  assert.doesNotMatch(readme, /demographic\s+science\s+unit|src="assets\/logo\.png"/i);
+  const $ = load(readme);
+  assert.deepEqual($('img[src*="/affiliations/"]').toArray().map((image) => [
+    $(image).attr("alt"), $(image).parent("a").attr("href"),
+  ]), expected.map(([name, url]) => [name, url]));
 });
 
 test("the header links to people, open seminars, projects and about, with the brand linking home", () => {
@@ -638,7 +669,7 @@ test("the lab is introduced separately from its open seminar programme", () => {
   );
   assert.ok(
     about(".editorial-section").first().text().includes(
-      "We are a group of scholars from the Demographic Science Unit, the Oxford Internet Institute, Engineering Sciences, and the Department of Sociology.",
+      "We are a group of scholars from the Leverhulme Centre for Demographic Science, the Oxford Internet Institute, Engineering Science, and the Department of Sociology.",
     ),
   );
   for (const page of [home, about, html("/people/index.html")]) {
