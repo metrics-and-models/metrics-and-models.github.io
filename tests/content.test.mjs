@@ -242,13 +242,13 @@ test("December 10 is one shared session with both talks and one preserved calend
   const session = programme.next;
   assert.equal(session.url, url);
   assert.equal(session.date.iso, date);
-  assert.equal(session.speaker, "Ilya Kashnitsky and Jonas Schoeley");
+  assert.equal(session.speaker, "Ilya Kashnitsky and Jonas Schöley");
   assert.equal(session.institution, "Statistics Denmark; Max Planck Institute for Demographic Research");
   assert.equal(session.title, "Two talks: {loomer} and nosplit");
   assert.equal(programme.upcoming.filter((talk) => talk.date.iso === date).length, 1);
   assert.equal(programme.calendarTalks.filter((talk) => talk.date.iso === date).length, 1);
   assert.equal(session.calendar, "/calendar/ilyakashnitsky.ics");
-  assert.match(session.summary, /Ilya Kashnitsky.*followed by Jonas Schoeley/);
+  assert.match(session.summary, /Ilya Kashnitsky.*followed by Jonas Schöley/);
   const $ = html(url);
   assert.equal($("main h1").text(), session.title);
   assert.deepEqual($(".talk-copy h2").toArray().map((el) => $(el).text()), [
@@ -259,7 +259,7 @@ test("December 10 is one shared session with both talks and one preserved calend
     "Abstract", "Biography", "Abstract", "Biography",
   ]);
   assert.equal($('.talk-copy a[href="https://ikashnitsky.phd/me.html"]').text(), "Ilya Kashnitsky");
-  assert.equal($('.talk-copy a[href="https://www.jschoeley.com/"]').text(), "Jonas Schoeley");
+  assert.equal($('.talk-copy a[href="https://www.jschoeley.com/"]').text(), "Jonas Schöley");
   const copy = $(".talk-copy").text();
   assert.match(copy, /~10 million individual lifelines/);
   assert.match(copy, /fastverse ecosystem/);
@@ -271,7 +271,7 @@ test("December 10 is one shared session with both talks and one preserved calend
   assert.equal(calendar.match(/BEGIN:VEVENT/g).length, 1);
   assert.match(calendar, /UID:ilyakashnitsky@metrics-and-models.github.io/);
   assert.match(calendar, /DTSTART:20261210T140000Z/);
-  assert.match(calendar, /SUMMARY:Ilya Kashnitsky and Jonas Schoeley: Two talks: \{loomer\} and nosplit/);
+  assert.match(calendar, /SUMMARY:Ilya Kashnitsky and Jonas Schöley: Two talks: \{loomer\} and nosplit/);
   const after = loadContent({ now: "2026-12-10T15:00:00Z" });
   assert.equal(after.archive.filter((talk) => talk.url === url).length, 1);
   assert.ok(!after.upcoming.some((talk) => talk.url === url));

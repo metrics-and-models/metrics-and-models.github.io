@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Ilya Kashnitsky and Jonas Schoeley - More Details
+title: Ilya Kashnitsky and Jonas Schöley - More Details
 permalink: /details/ilyakashnitsky.html
-summary: "Two talks in one session: Ilya Kashnitsky (Statistics Denmark) presents {loomer} for demographic data wrangling, followed by Jonas Schoeley (Max Planck Institute for Demographic Research) on exact multi-state occurrence-exposure aggregation without episode splitting."
+summary: "Two talks in one session: Ilya Kashnitsky (Statistics Denmark) presents {loomer} for demographic data wrangling, followed by Jonas Schöley (Max Planck Institute for Demographic Research) on exact multi-state occurrence-exposure aggregation without episode splitting."
 ---
 
-## Speaker: Ilya Kashnitsky and Jonas Schoeley
+## Speaker: Ilya Kashnitsky and Jonas Schöley
 ### Institution: Statistics Denmark; Max Planck Institute for Demographic Research
 ### Date: 14:00 GMT, 10th December, 2026
 
@@ -28,7 +28,7 @@ Ilya Kashnitsky is a demographer and Senior Researcher at Statistics Denmark, an
 
 ## Talk 2: Billions of Spells, Zero Splits: Exact Multi-State Occurrence&ndash;Exposure Aggregation via Demographic Accounting
 
-**[Jonas Schoeley](https://www.jschoeley.com/)**, Max Planck Institute for Demographic Research
+**[Jonas Schöley](https://www.jschoeley.com/)**, Max Planck Institute for Demographic Research
 
 ### Abstract
 
@@ -37,4 +37,4 @@ I present a memory efficient method to aggregate event-history data into exact m
 ### Biography
 
 <!-- Biography sources (27 November 2026): https://www.demogr.mpg.de/en/about_us_6113/staff_directory_1899/jonas_schoeley_2341/ and https://www.demography.ox.ac.uk/people/jonas-scholey -->
-Jonas Schoeley is a statistical demographer and Research Scientist at the Max Planck Institute for Demographic Research, working in its Laboratories of Population Health and Demographic Data. He studies mortality across the life course, with interests in perinatal demography, mortality crises, uncertainty quantification and statistical computing. His work combines demographic methods with reproducible software and data visualisation. He developed the R package tricolore for mapping compositional data and created demoscapes.org, a digital atlas of Lexis surfaces.
+Jonas Schöley is a statistical demographer and Research Scientist at the Max Planck Institute for Demographic Research, working in its Laboratories of Population Health and Demographic Data. He studies mortality across the life course, with interests in perinatal demography, mortality crises, uncertainty quantification and statistical computing. His work combines demographic methods with reproducible software and data visualisation. He developed the R package tricolore for mapping compositional data and created demoscapes.org, a digital atlas of Lexis surfaces.

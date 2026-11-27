@@ -53,7 +53,7 @@ Hi! We are a group of health and social data scientists located at the Universit
       <td><a href="/details/perblock.html">More details</a></td>
     </tr>
     <tr>
-      <td>Ilya Kashnitsky and Jonas Schoeley</td>
+      <td>Ilya Kashnitsky and Jonas Schöley</td>
       <td>14:00 GMT, 10th December, 2026</td>
       <td>Two talks: {loomer} and nosplit</td>
       <td><a href="/details/ilyakashnitsky.html">More details</a></td>

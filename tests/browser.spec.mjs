@@ -121,12 +121,12 @@ test("the December joint session opens both talks from one programme card", asyn
   await page.goto("");
   const card = page.locator(`a.deck-card[href$="${url}"]`);
   await expect(card).toHaveCount(1);
-  await expect(card).toContainText("Ilya Kashnitsky and Jonas Schoeley");
+  await expect(card).toContainText("Ilya Kashnitsky and Jonas Schöley");
   await card.click();
   const dialog = page.locator("dialog[open]");
   await expect(dialog).toContainText("Statistics Denmark");
   await expect(dialog).toContainText("Max Planck Institute for Demographic Research");
-  await expect(dialog.locator(".dialog-summary")).toContainText("followed by Jonas Schoeley");
+  await expect(dialog.locator(".dialog-summary")).toContainText("followed by Jonas Schöley");
   await expect(dialog.getByRole("link", { name: "Add to calendar" })).toHaveAttribute("href", /\/calendar\/ilyakashnitsky\.ics$/);
   await dialog.getByRole("link", { name: "Talk details" }).click();
   await expect(page).toHaveURL(/\/details\/ilyakashnitsky\.html$/);
