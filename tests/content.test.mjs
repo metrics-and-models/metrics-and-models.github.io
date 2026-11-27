@@ -208,12 +208,16 @@ test("Per Block's listing stays concise while his detail page credits collaborat
   assert.doesNotMatch(html("/index.html")("main").text(), /Marion Hoffman|Claudia Noack/);
 });
 
-test("Sabina Tomkins' programme entry and detail page include the supplied talk details", () => {
-  const programme = loadContent({ now: "2026-11-09T12:00:00Z" });
+test("Sabina Tomkins is archived with her supplied talk details intact", () => {
+  const programme = loadContent({ now: "2026-11-27T12:00:00Z" });
   const url = "/details/sabina-tomkins.html";
   const title = "How should we actually use LLMs in human annotation workflows?";
-  const entry = programme.upcoming.find((talk) => talk.url === url);
+  const entry = programme.archive.find((talk) => talk.url === url);
   const detail = programme.details.find((talk) => talk.url === url);
+  assert.ok(!programme.upcoming.some((talk) => talk.url === url));
+  assert.equal(programme.archive.filter((talk) => talk.url === url).length, 1);
+  assert.ok(!tableRows(fs.readFileSync("README.md", "utf8")).some((talk) => talk.url === url));
+  assert.equal(tableRows(fs.readFileSync("details/previous_talks.md", "utf8")).filter((talk) => talk.url === url).length, 1);
   assert.equal(entry.speaker, "Sabina Tomkins");
   assert.equal(entry.title, title);
   assert.equal(entry.date.iso, "2026-11-26T14:00:00.000Z");
@@ -222,11 +226,55 @@ test("Sabina Tomkins' programme entry and detail page include the supplied talk 
   const $ = html(url);
   assert.equal($("main h1").text(), title);
   assert.equal($(".speaker-line a").text().trim(), "Sabina Tomkins");
+  assert.equal($(".back-link").attr("href"), prefix + "/seminars/#previous");
+  assert.equal($(".event-facts .calendar-link").length, 0);
   assert.deepEqual($(".talk-copy h2").toArray().map((el) => $(el).text()), ["Abstract", "Biography"]);
   assert.match($(".talk-copy").text(), /how should we actually use LLMs with human annotators\?/);
   assert.match($(".talk-copy").text(), /a faculty associate at the Center for Political Studies/);
   assert.match($(".talk-copy").text(), /National Science Foundation and University of Michigan fellowships\./);
   assert.doesNotMatch($(".talk-copy").text(), /\bTBC\b|\bTBD\b/);
+});
+
+test("December 10 is one shared session with both talks and one preserved calendar entry", () => {
+  const programme = loadContent({ now: "2026-11-27T12:00:00Z" });
+  const date = "2026-12-10T14:00:00.000Z";
+  const url = "/details/ilyakashnitsky.html";
+  const session = programme.next;
+  assert.equal(session.url, url);
+  assert.equal(session.date.iso, date);
+  assert.equal(session.speaker, "Ilya Kashnitsky and Jonas Schoeley");
+  assert.equal(session.institution, "Statistics Denmark; Max Planck Institute for Demographic Research");
+  assert.equal(session.title, "Two talks: {loomer} and nosplit");
+  assert.equal(programme.upcoming.filter((talk) => talk.date.iso === date).length, 1);
+  assert.equal(programme.calendarTalks.filter((talk) => talk.date.iso === date).length, 1);
+  assert.equal(session.calendar, "/calendar/ilyakashnitsky.ics");
+  assert.match(session.summary, /Ilya Kashnitsky.*followed by Jonas Schoeley/);
+  const $ = html(url);
+  assert.equal($("main h1").text(), session.title);
+  assert.deepEqual($(".talk-copy h2").toArray().map((el) => $(el).text()), [
+    "Talk 1: {loomer}: High-Performance Demographic Wrangling for (Danish) Lifelines",
+    "Talk 2: Billions of Spells, Zero Splits: Exact Multi-State Occurrence\u2013Exposure Aggregation via Demographic Accounting",
+  ]);
+  assert.deepEqual($(".talk-copy h3").toArray().map((el) => $(el).text()), [
+    "Abstract", "Biography", "Abstract", "Biography",
+  ]);
+  assert.equal($('.talk-copy a[href="https://ikashnitsky.phd/me.html"]').text(), "Ilya Kashnitsky");
+  assert.equal($('.talk-copy a[href="https://www.jschoeley.com/"]').text(), "Jonas Schoeley");
+  const copy = $(".talk-copy").text();
+  assert.match(copy, /~10 million individual lifelines/);
+  assert.match(copy, /fastverse ecosystem/);
+  assert.match(copy, /exact multi-state occurrence-exposure tables/);
+  assert.match(copy, /Senior Researcher at Statistics Denmark/);
+  assert.match(copy, /Research Scientist at the Max Planck Institute for Demographic Research/);
+  assert.doesNotMatch(copy, /\bTBC\b|\bTBD\b/);
+  const calendar = calendarEvent(session).replace(/\r\n /g, "");
+  assert.equal(calendar.match(/BEGIN:VEVENT/g).length, 1);
+  assert.match(calendar, /UID:ilyakashnitsky@metrics-and-models.github.io/);
+  assert.match(calendar, /DTSTART:20261210T140000Z/);
+  assert.match(calendar, /SUMMARY:Ilya Kashnitsky and Jonas Schoeley: Two talks: \{loomer\} and nosplit/);
+  const after = loadContent({ now: "2026-12-10T15:00:00Z" });
+  assert.equal(after.archive.filter((talk) => talk.url === url).length, 1);
+  assert.ok(!after.upcoming.some((talk) => talk.url === url));
 });
 
 test("the homepage spotlights the next four programme entries and marks the next talk", () => {
@@ -302,8 +350,11 @@ test("Christmas Eve is a break in the programme, not a seminar", () => {
   assert.match(notice.text(), /No seminar/);
   assert.equal(notice.find("h3").text(), "Winter break");
   assert.match(notice.find(".deck-text").text(), /Christmas Eve/);
-  assert.match(notice.prevAll("a.deck-card").first().text(), /Ilya Kashnitsky/);
-  assert.match(notice.nextAll("a.deck-card").first().text(), /Yang Chen/);
+  const forthcoming = content.upcoming.slice(1);
+  const before = forthcoming.filter((talk) => talk.date.iso && talk.date.iso < "2026-12-24").at(-1);
+  const after = forthcoming.find((talk) => (talk.date.iso || "9999") > "2026-12-24");
+  assert.equal(notice.prevAll("a.deck-card").first().attr("href"), before ? prefix + before.url : undefined);
+  assert.equal(notice.nextAll("a.deck-card").first().attr("href"), after ? prefix + after.url : undefined);
   assert.equal(notice.find("a, button, .next-marker").length, 0);
   assert.ok(
     content.upcoming.every((talk) => !talk.date.iso.startsWith("2026-12-24")),

@@ -65,6 +65,15 @@ rename their public URLs. Preserve the `Speaker`, `Institution`, `Date`,
 `Talk Title`, `Abstract`, and `Bio` labels in detail files. Times must include
 GMT or BST and a complete date including year.
 
+For a shared session, use one programme row and details page so there is one
+calendar invitation, not overlapping invitations for each speaker. Keep an
+existing session URL when adding a second speaker. List both names and
+institutions in the detail headers, give the session a concise `Talk Title`,
+and put each presentation's full title, abstract, biography and speaker homepage
+in its own section. An optional plain-text `summary` in the detail file's YAML
+front matter supplies the programme preview for the whole session. The
+10 December 2026 session in `details/ilyakashnitsky.md` is an example.
+
 The rebuilt site moves each programme entry into Previous talks when its
 scheduled one-hour slot ends, using the listed GMT/BST offset. This updates
 the next-talk links, homepage cards, archive filters and talk-page attendance

@@ -115,6 +115,30 @@ test("affiliation logos load, stay proportional and fit the responsive footer", 
   await footer.screenshot({ path: testInfo.outputPath("affiliations-footer.png") });
 });
 
+test("the December joint session opens both talks from one programme card", async ({ page }, testInfo) => {
+  const url = "/details/ilyakashnitsky.html";
+  test.skip(content.next?.url !== url, "The December joint session is no longer next.");
+  await page.goto("");
+  const card = page.locator(`a.deck-card[href$="${url}"]`);
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText("Ilya Kashnitsky and Jonas Schoeley");
+  await card.click();
+  const dialog = page.locator("dialog[open]");
+  await expect(dialog).toContainText("Statistics Denmark");
+  await expect(dialog).toContainText("Max Planck Institute for Demographic Research");
+  await expect(dialog.locator(".dialog-summary")).toContainText("followed by Jonas Schoeley");
+  await expect(dialog.getByRole("link", { name: "Add to calendar" })).toHaveAttribute("href", /\/calendar\/ilyakashnitsky\.ics$/);
+  await dialog.getByRole("link", { name: "Talk details" }).click();
+  await expect(page).toHaveURL(/\/details\/ilyakashnitsky\.html$/);
+  await expect(page.locator(".talk-copy h2")).toHaveText([
+    "Talk 1: {loomer}: High-Performance Demographic Wrangling for (Danish) Lifelines",
+    "Talk 2: Billions of Spells, Zero Splits: Exact Multi-State Occurrence\u2013Exposure Aggregation via Demographic Accounting",
+  ]);
+  await expect(page.locator(".talk-copy h3")).toHaveText(["Abstract", "Biography", "Abstract", "Biography"]);
+  await expect(page.locator(".event-facts")).toContainText("14:00 GMT");
+  await page.screenshot({ path: testInfo.outputPath("joint-session.png"), fullPage: true });
+});
+
 test("the old previous-talks address lands on the seminars archive", async ({
   page,
 }) => {
