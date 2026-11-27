@@ -277,6 +277,40 @@ test("December 10 is one shared session with both talks and one preserved calend
   assert.ok(!after.upcoming.some((talk) => talk.url === url));
 });
 
+test("Jialin Yu's January seminar preserves the supplied abstract and biography", () => {
+  const programme = loadContent({ now: "2027-01-08T12:00:00Z" });
+  const url = "/details/jialinyu.html";
+  const title = "Learning to Extrapolate in Modern AI: Structure as an Inductive Bias";
+  const event = programme.next;
+  assert.equal(event.url, url);
+  assert.equal(event.speaker, "Jialin Yu");
+  assert.equal(event.institution, "University of Bath");
+  assert.equal(event.home, "https://researchportal.bath.ac.uk/en/persons/jialin-yu/");
+  assert.equal(event.title, title);
+  assert.equal(event.date.iso, "2027-01-21T14:00:00.000Z");
+  assert.equal(programme.upcoming.filter((talk) => talk.url === url).length, 1);
+  const $ = html(url);
+  assert.equal($("main h1").text(), title);
+  assert.equal($(".speaker-line a").text().trim(), "Jialin Yu");
+  assert.equal($(".speaker-line a").attr("href"), event.home);
+  assert.deepEqual($(".talk-copy h2").toArray().map((el) => $(el).text()), ["Abstract", "Biography"]);
+  const abstract = $(".talk-copy h2").first().nextUntil("h2", "p");
+  assert.equal(abstract.length, 2);
+  assert.match(abstract.eq(0).text(), /^How can a model make reliable predictions/);
+  assert.match(abstract.eq(1).text(), /combinatorial generalization.*sequential generalization.*environmental generalization/);
+  assert.match(abstract.eq(1).text(), /generalize beyond their observed experience\.$/);
+  const biography = $(".talk-copy h2").last().nextAll("p");
+  assert.equal(biography.length, 2);
+  assert.match(biography.eq(0).text(), /Assistant Professor in Computer Science at the University of Bath/);
+  assert.match(biography.eq(0).text(), /Visiting Fellow in the Torr Vision Group at the University of Oxford/);
+  assert.match(biography.eq(1).text(), /Scaling Up Intervention Models at ICML 2025 and Scaling Environments for Agents at NeurIPS 2025/);
+  assert.match(biography.eq(1).text(), /IEEE TPAMI\.$/);
+  assert.doesNotMatch($(".talk-copy").text(), /\bTBC\b|\bTBD\b/);
+  const calendar = fs.readFileSync("dist" + event.calendar, "utf8").replace(/\r\n /g, "");
+  assert.match(calendar, /DTSTART:20270121T140000Z/);
+  assert.ok(calendar.includes("SUMMARY:Jialin Yu: " + title));
+});
+
 test("the homepage spotlights the next four programme entries and marks the next talk", () => {
   const $ = html("/index.html");
   assert.equal($(".landing-title").attr("aria-label"), "Metrics and Models");

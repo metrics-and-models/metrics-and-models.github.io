@@ -139,6 +139,25 @@ test("the December joint session opens both talks from one programme card", asyn
   await page.screenshot({ path: testInfo.outputPath("joint-session.png"), fullPage: true });
 });
 
+test("Jialin Yu's talk details and calendar are accessible", async ({ page }, testInfo) => {
+  const url = "/details/jialinyu.html";
+  const event = content.details.find((talk) => talk.url === url);
+  await page.goto(url.slice(1));
+  await expect(page.locator("main h1")).toHaveText("Learning to Extrapolate in Modern AI: Structure as an Inductive Bias");
+  await expect(page.locator(".speaker-line")).toContainText("Jialin Yu");
+  await expect(page.locator(".speaker-line")).toContainText("University of Bath");
+  await expect(page.locator(".event-facts")).toContainText("Thursday, 21 January 2027");
+  await expect(page.locator(".event-facts")).toContainText("14:00 GMT");
+  await expect(page.locator(".talk-copy")).toContainText("generalize beyond their observed experience.");
+  await expect(page.locator(".talk-copy")).toContainText("IEEE TPAMI.");
+  if (!event.archived) {
+    const download = page.waitForEvent("download");
+    await page.locator(".event-facts").getByRole("link", { name: "Add to calendar" }).click();
+    expect((await download).suggestedFilename()).toBe("jialinyu.ics");
+  }
+  await page.screenshot({ path: testInfo.outputPath("jialin-yu.png"), fullPage: true });
+});
+
 test("the old previous-talks address lands on the seminars archive", async ({
   page,
 }) => {

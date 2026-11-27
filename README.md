@@ -64,6 +64,12 @@ Hi! We are a group of health and social data scientists located at the Universit
       <td>Beyond Retrieval: Incorporating Personality and Emotion into RAG-Based Conversational Agents</td>
       <td><a href="/details/yangchen.html">More details</a></td>
     </tr>
+    <tr>
+      <td><a href="https://researchportal.bath.ac.uk/en/persons/jialin-yu/" target="_blank" rel="noopener noreferrer">Jialin Yu</a></td>
+      <td>14:00 GMT, 21st January, 2027</td>
+      <td>Learning to Extrapolate in Modern AI: Structure as an Inductive Bias</td>
+      <td><a href="/details/jialinyu.html">More details</a></td>
+    </tr>
   </tbody>
 </table>
 </div>
