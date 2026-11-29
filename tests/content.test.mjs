@@ -752,6 +752,10 @@ test("the lab is introduced separately from its open seminar programme", () => {
     about(".hero-lead").text(),
     /develop computational methods for complex problems/,
   );
+  const leadership = about(".editorial-section .prose p").first();
+  assert.equal(leadership.text(), "The lab is led by the Leverhulme Centre for Demographic Science.");
+  assert.equal(leadership.find("a").text(), "Leverhulme Centre for Demographic Science");
+  assert.equal(leadership.find("a").attr("href"), "https://www.demography.ox.ac.uk/");
   assert.ok(
     about(".editorial-section").first().text().includes(
       "We are a group of scholars from the Leverhulme Centre for Demographic Science, the Oxford Internet Institute, Engineering Science, and the Department of Sociology.",
