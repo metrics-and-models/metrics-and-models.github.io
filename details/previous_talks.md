@@ -4,7 +4,11 @@ Please find below the details of some of the previous talks held as part of the 
 
 | Speaker | Date | Title | More Details |
 |---------|------|-------|--------------|
+| Ilya Kashnitsky and Jonas Schöley | 14:00 GMT, 10th December, 2026 | Two talks: {loomer} and nosplit | [More details](/details/ilyakashnitsky.html) |
 | [Sabina Tomkins](https://politechlab.org/) | 14:00 GMT, 26th November, 2026 | How should we actually use LLMs in human annotation workflows? | [More details](/details/sabina-tomkins.html) |
+| [Per Block](https://www.suz.uzh.ch/en/institute/aboutus/professors/block.html) | 14:00 GMT, 12th November, 2026 | Relational Alignment Models | [More details](/details/perblock.html) |
+| [Ben Green](https://www.benzevgreen.com/) | 14:00 GMT, 29th October, 2026 | Algorithmic Realism: Data Science Practices to Promote Social Justice | [More details](/details/bengreen.html) |
+| [Emily Cantrell](https://emily-m-cantrell.owlstown.net/) | 14:00 BST, 15th October, 2026 | Machine Learning Models Trained on a Longitudinal Survey Dataset Poorly Predict Hundreds of Life Outcomes | [More details](/details/emilycantrell.html) |
 | [Iain Hrynaszkiewicz](https://plos.org/) | 14:00 BST, 1st October, 2026 | Understanding the prevalence and impact of open, reproducible research practices | [More details](/details/iainhrynaszkiewicz.html) |
 | [Joshua Jackson](https://psych.washu.edu/people/joshua-jackson) | 14:00 BST, 17th September, 2026 | LifeSentence: Language models can encode human life course trajectories from longitudinal panel data | [More details](/details/joshuajackson.html) |
 | [ICSC'26](https://icsc-conf.github.io/) | 14:00 BST, 3rd September, 2026 | International Conference on Social Computing | [More details](https://icsc-conf.github.io/) |

@@ -16,6 +16,8 @@ Hi! We are a group of health and social data scientists located at the Universit
 
 **Interested in Presenting?**: If you're interested in presenting something to this seminar series, we have a form [here](https://forms.office.com/e/KsFZYcMz5C)!
 
+Our [seminar code of conduct](https://metrics-and-models.ai/seminars/code-of-conduct/) applies to speakers, chairs and attendees.
+
 **Who**: In alphabetical order, we are [Charlie](http://crahal.com/), [Anda](https://www.bdi.ox.ac.uk/Team/anda-raluca-epure), [Daniel](https://github.com/dhvalden), [Jiani](http://vallerrr.github.io/), [Luc](https://rocher.lc/), [Mark](https://markverhagen.me/), [Ridhi](https://www.sociology.ox.ac.uk/people/ridhi-kashyap), and [Xiaowen](https://web.media.mit.edu/~xdong). Our organisational team are part of the [Leverhulme Centre for Demographic Science](https://www.demography.ox.ac.uk/), [Engineering Science](https://eng.ox.ac.uk/), the [Oxford Internet Institute](https://www.oii.ox.ac.uk/), and [Sociology](https://www.sociology.ox.ac.uk/).
 
 **Previous Talks**: Details on previous talks can be found <a href="/details/previous_talks.html">here</a>.
@@ -34,30 +36,6 @@ Hi! We are a group of health and social data scientists located at the Universit
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td><a href="https://emily-m-cantrell.owlstown.net/" target="_blank" rel="noopener noreferrer">Emily Cantrell</a></td>
-      <td>14:00 BST, 15th October, 2026</td>
-      <td>Machine Learning Models Trained on a Longitudinal Survey Dataset Poorly Predict Hundreds of Life Outcomes</td>
-      <td><a href="/details/emilycantrell.html">More details</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://www.benzevgreen.com/" target="_blank" rel="noopener noreferrer">Ben Green</a></td>
-      <td>14:00 GMT, 29th October, 2026</td>
-      <td>Algorithmic Realism: Data Science Practices to Promote Social Justice</td>
-      <td><a href="/details/bengreen.html">More details</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://www.suz.uzh.ch/en/institute/aboutus/professors/block.html" target="_blank" rel="noopener noreferrer">Per Block</a></td>
-      <td>14:00 GMT, 12th November, 2026</td>
-      <td>Relational Alignment Models</td>
-      <td><a href="/details/perblock.html">More details</a></td>
-    </tr>
-    <tr>
-      <td>Ilya Kashnitsky and Jonas Schöley</td>
-      <td>14:00 GMT, 10th December, 2026</td>
-      <td>Two talks: {loomer} and nosplit</td>
-      <td><a href="/details/ilyakashnitsky.html">More details</a></td>
-    </tr>
     <tr>
       <td><a href="https://chenyang03.wordpress.com/" target="_blank" rel="noopener noreferrer">Yang Chen</a></td>
       <td>14:00 GMT, 7th January, 2027</td>

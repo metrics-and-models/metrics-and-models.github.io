@@ -85,23 +85,31 @@ test("hourly checks rebuild only for due transitions or an invalid published sta
 });
 
 test("a talk remains upcoming until its one-hour slot ends, in BST and GMT", () => {
-  for (const [url, end, nextUrl] of [
-    ["/details/emilycantrell.html", "2026-10-15T14:00:00.000Z", "/details/bengreen.html"],
-    ["/details/bengreen.html", "2026-10-29T15:00:00.000Z", "/details/perblock.html"],
+  const url = "/details/first.html";
+  const nextUrl = "/details/second.html";
+  for (const [date, end] of [
+    ["14:00 BST, 15th October, 2026", "2026-10-15T14:00:00.000Z"],
+    ["14:00 GMT, 29th October, 2026", "2026-10-29T15:00:00.000Z"],
   ]) {
-    const before = loadContent({ now: new Date(Date.parse(end) - 1) });
-    assert.equal(before.generatedAt, new Date(Date.parse(end) - 1).toISOString());
-    assert.equal(before.nextTransitionAt, end);
-    assert.equal(before.next.url, url);
-    assert.ok(before.upcoming.some((talk) => talk.url === url));
-    assert.ok(!before.archive.some((talk) => talk.url === url));
-    const after = loadContent({ now: end });
-    assert.equal(after.next.url, nextUrl);
-    assert.ok(!after.upcoming.some((talk) => talk.url === url));
-    assert.equal(after.archive.filter((talk) => talk.url === url).length, 1);
-    const detail = after.details.find((talk) => talk.url === url);
-    assert.equal(detail.archived, true);
-    assert.equal(detail.calendar, before.details.find((talk) => talk.url === url).calendar);
+    withScheduleFixture([
+      ["First", date, url],
+      ["Second", "14:00 GMT, 12th November, 2026", nextUrl],
+    ], [], () => {
+      fs.writeFileSync("details/first.md", "## Speaker: First\n### Date: " + date);
+      const before = loadContent({ now: new Date(Date.parse(end) - 1) });
+      assert.equal(before.generatedAt, new Date(Date.parse(end) - 1).toISOString());
+      assert.equal(before.nextTransitionAt, end);
+      assert.equal(before.next.url, url);
+      assert.ok(before.upcoming.some((talk) => talk.url === url));
+      assert.ok(!before.archive.some((talk) => talk.url === url));
+      const after = loadContent({ now: end });
+      assert.equal(after.next.url, nextUrl);
+      assert.ok(!after.upcoming.some((talk) => talk.url === url));
+      assert.equal(after.archive.filter((talk) => talk.url === url).length, 1);
+      const detail = after.details.find((talk) => talk.url === url);
+      assert.equal(detail.archived, true);
+      assert.equal(detail.calendar, before.details.find((talk) => talk.url === url).calendar);
+    });
   }
 });
 
@@ -192,12 +200,11 @@ test("all source schedule rows and detail permalinks survive automatic archiving
 });
 
 test("Per Block's listing stays concise while his detail page credits collaborators", () => {
-  const programme = loadContent({ now: new Date("2026-11-05T12:00:00Z") });
-  const detail = programme.details.find((talk) => talk.url === "/details/perblock.html");
-  assert.equal(programme.next.url, detail.url);
-  assert.equal(programme.next.speaker, "Per Block");
-  assert.equal(programme.next.title, "Relational Alignment Models");
-  assert.equal(programme.next.date.iso, "2026-11-12T14:00:00.000Z");
+  const detail = content.details.find((talk) => talk.url === "/details/perblock.html");
+  const entry = content.archive.find((talk) => talk.url === detail.url);
+  assert.equal(entry.speaker, "Per Block");
+  assert.equal(entry.title, "Relational Alignment Models");
+  assert.equal(entry.date.iso, "2026-11-12T14:00:00.000Z");
   assert.equal(detail.speaker, "Per Block (with Marion Hoffman and Claudia Noack)");
   const $ = html(detail.url);
   assert.equal($(".speaker-line a").text().trim(), detail.speaker);
@@ -235,17 +242,22 @@ test("Sabina Tomkins is archived with her supplied talk details intact", () => {
   assert.doesNotMatch($(".talk-copy").text(), /\bTBC\b|\bTBD\b/);
 });
 
-test("December 10 is one shared session with both talks and one preserved calendar entry", () => {
-  const programme = loadContent({ now: "2026-11-27T12:00:00Z" });
+test("the December joint session is archived once and Yang Chen is next after the break", () => {
+  const programme = loadContent({ now: "2026-12-13T12:00:00Z" });
   const date = "2026-12-10T14:00:00.000Z";
   const url = "/details/ilyakashnitsky.html";
-  const session = programme.next;
-  assert.equal(session.url, url);
+  const session = programme.archive.find((talk) => talk.url === url);
+  assert.equal(programme.next.speaker, "Yang Chen");
+  assert.equal(programme.next.url, "/details/yangchen.html");
+  assert.equal(programme.next.date.iso, "2027-01-07T14:00:00.000Z");
+  assert.ok(!tableRows(fs.readFileSync("README.md", "utf8")).some((talk) => talk.url === url));
+  assert.equal(tableRows(fs.readFileSync("details/previous_talks.md", "utf8")).filter((talk) => talk.url === url).length, 1);
   assert.equal(session.date.iso, date);
   assert.equal(session.speaker, "Ilya Kashnitsky and Jonas Schöley");
   assert.equal(session.institution, "Statistics Denmark; Max Planck Institute for Demographic Research");
   assert.equal(session.title, "Two talks: {loomer} and nosplit");
-  assert.equal(programme.upcoming.filter((talk) => talk.date.iso === date).length, 1);
+  assert.equal(programme.archive.filter((talk) => talk.date.iso === date).length, 1);
+  assert.ok(!programme.upcoming.some((talk) => talk.url === url));
   assert.equal(programme.calendarTalks.filter((talk) => talk.date.iso === date).length, 1);
   assert.equal(session.calendar, "/calendar/ilyakashnitsky.ics");
   assert.match(session.summary, /Ilya Kashnitsky.*followed by Jonas Schöley/);
@@ -272,9 +284,8 @@ test("December 10 is one shared session with both talks and one preserved calend
   assert.match(calendar, /UID:ilyakashnitsky@metrics-and-models.github.io/);
   assert.match(calendar, /DTSTART:20261210T140000Z/);
   assert.match(calendar, /SUMMARY:Ilya Kashnitsky and Jonas Schöley: Two talks: \{loomer\} and nosplit/);
-  const after = loadContent({ now: "2026-12-10T15:00:00Z" });
-  assert.equal(after.archive.filter((talk) => talk.url === url).length, 1);
-  assert.ok(!after.upcoming.some((talk) => talk.url === url));
+  assert.equal($(".back-link").attr("href"), prefix + "/seminars/#previous");
+  assert.equal($(".event-facts .calendar-link").length, 0);
 });
 
 test("Jialin Yu's January seminar preserves the supplied abstract and biography", () => {
@@ -370,6 +381,16 @@ test("the seminars page leads with the next talk, then forthcoming cards and the
   content.archive.forEach((talk, index) =>
     assert.ok($("#previous .talk-row").eq(index).text().includes(talk.title === "TBC" ? "Title forthcoming" : talk.title)),
   );
+});
+
+test("the seminar programme links to the code of conduct and a way to raise concerns", () => {
+  const programme = html("/seminars/index.html");
+  const url = "/seminars/code-of-conduct/";
+  assert.equal(programme(`main a[href="${prefix}${url}"]`).text().trim(), "Code of conduct");
+  const $ = html(url + "index.html");
+  assert.equal($("main h1").text(), "Code of conduct");
+  assert.equal($(".back-link").attr("href"), prefix + "/seminars/");
+  assert.equal($("#report a").attr("href"), "mailto:metrics_and_models_mgmt@maillist.ox.ac.uk");
 });
 
 test("Christmas Eve is a break in the programme, not a seminar", () => {

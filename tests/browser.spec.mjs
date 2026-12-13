@@ -28,6 +28,7 @@ test("responsive pages have no overflow, broken assets or browser errors", async
   const pages = [
     "",
     "seminars/",
+    "seminars/code-of-conduct/",
     "people/",
     "projects/",
     "about/",
@@ -115,20 +116,14 @@ test("affiliation logos load, stay proportional and fit the responsive footer", 
   await footer.screenshot({ path: testInfo.outputPath("affiliations-footer.png") });
 });
 
-test("the December joint session opens both talks from one programme card", async ({ page }, testInfo) => {
+test("the December joint session opens both talks from one archive entry", async ({ page }, testInfo) => {
   const url = "/details/ilyakashnitsky.html";
-  test.skip(content.next?.url !== url, "The December joint session is no longer next.");
-  await page.goto("");
-  const card = page.locator(`a.deck-card[href$="${url}"]`);
-  await expect(card).toHaveCount(1);
-  await expect(card).toContainText("Ilya Kashnitsky and Jonas Schöley");
-  await card.click();
-  const dialog = page.locator("dialog[open]");
-  await expect(dialog).toContainText("Statistics Denmark");
-  await expect(dialog).toContainText("Max Planck Institute for Demographic Research");
-  await expect(dialog.locator(".dialog-summary")).toContainText("followed by Jonas Schöley");
-  await expect(dialog.getByRole("link", { name: "Add to calendar" })).toHaveAttribute("href", /\/calendar\/ilyakashnitsky\.ics$/);
-  await dialog.getByRole("link", { name: "Talk details" }).click();
+  await page.goto("seminars/#previous");
+  const row = page.locator("#previous .talk-row").filter({ hasText: "Ilya Kashnitsky and Jonas Schöley" });
+  await expect(row).toHaveCount(1);
+  await expect(row).toContainText("Statistics Denmark");
+  await expect(row).toContainText("Max Planck Institute for Demographic Research");
+  await row.locator(`a[href$="${url}"]`).click();
   await expect(page).toHaveURL(/\/details\/ilyakashnitsky\.html$/);
   await expect(page.locator(".talk-copy h2")).toHaveText([
     "Talk 1: {loomer}: High-Performance Demographic Wrangling for (Danish) Lifelines",
